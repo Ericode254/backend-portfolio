@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         type: "image/png",
         width: 1200,
         height: 630,
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Erick Jillo | Backend Engineer",
     description: "CTO at Ardena. I build payment, marketplace and ISP billing backends in Python, Go and Node.js/TypeScript.",
-    images: ["/og-image.png"],
+    images: ["/og-image.png?v=2"],
   },
   robots: {
     index: true,
