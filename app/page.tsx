@@ -4,7 +4,6 @@ import { useCallback, useState } from "react";
 import StickyNote from "./components/StickyNote";
 import ProjectCard from "./components/ProjectCard";
 import ThemeToggle from "./components/ThemeToggle";
-import ManilaFolder from "./components/ManilaFolder";
 import CaseStudyModal from "./components/CaseStudyModal";
 import Modal, { CloseButton } from "./components/Modal";
 import { PROJECTS, type Project } from "./data/projects";
@@ -119,8 +118,23 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-10 justify-items-center">
-            <StickyNote color="blue" rotation="rotate-1" className="w-full max-w-[320px]">
+          <div className="flex flex-col items-center">
+            <div className="relative w-full max-w-[300px] bg-white p-3 pb-12 shadow-xl rotate-2 transition-transform duration-300 motion-safe:hover:rotate-0">
+              <span
+                aria-hidden="true"
+                className="absolute -top-3 left-1/2 -translate-x-1/2 -rotate-3 w-24 h-6 bg-amber-100/80 shadow-sm"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/erick.jpg"
+                alt="Portrait of Erick Jillo"
+                width={800}
+                height={1000}
+                fetchPriority="high"
+                className="w-full h-auto"
+              />
+            </div>
+            <StickyNote color="blue" rotation="-rotate-2" className="relative z-10 -mt-8 lg:-ml-40 w-full max-w-[280px]">
               <h2 className="font-handwriting text-3xl mb-3">Daily stack</h2>
               <ul className="space-y-1 text-sm">
                 <li>Python · FastAPI</li>
@@ -131,9 +145,6 @@ export default function Home() {
                 <li>Docker · Nginx · GitHub Actions</li>
               </ul>
             </StickyNote>
-            <div className="hidden lg:flex w-full justify-center">
-              <ManilaFolder rotation="-rotate-2" title="Resume" subtitle="Open the file" onClick={() => setIsResumeOpen(true)} />
-            </div>
           </div>
         </section>
 
